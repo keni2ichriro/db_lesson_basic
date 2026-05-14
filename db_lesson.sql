@@ -18,3 +18,10 @@ INSERT INTO reports (person_id, content) VALUES
 (9, 'DELETE文の動作確認をしました。'),
 (10, 'JOIN句について学習しました。'),
 (999, 'peopleに存在しないユーザーの日報データです。');
+
+CREATE TABLE departments (
+    department_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(20) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
