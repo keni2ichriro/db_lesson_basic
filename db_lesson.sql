@@ -39,17 +39,17 @@ INSERT INTO departments (name) VALUES
 ('人事'),
 ('情報システム');
 
-INSERT INTO people (name, email, department_id) VALUES
-('田中太郎', 'tanaka@example.com', 1),
-('佐藤花子', 'sato@example.com', 1),
-('鈴木一郎', 'suzuki@example.com', 1),
-('高橋健太', 'takahashi@example.com', 2),
-('伊藤美咲', 'ito@example.com', 2),
-('渡辺翔太', 'watanabe@example.com', 2),
-('山本彩', 'yamamoto@example.com', 2),
-('中村直子', 'nakamura@example.com', 3),
-('小林大輔', 'kobayashi@example.com', 4),
-('加藤真由', 'kato@example.com', 5);
+INSERT INTO people (name, email, age, gender, department_id) VALUES
+('田中太郎', 'tanaka@example.com', 45, 1, 1),
+('佐藤花子', 'sato@example.com', 32, 2, 1),
+('鈴木一郎', 'suzuki@example.com', 38, 1, 1),
+('高橋健太', 'takahashi@example.com', 29, 1, 2),
+('伊藤美咲', 'ito@example.com', 27, 2, 2),
+('渡辺翔太', 'watanabe@example.com', 35, 1, 2),
+('山本彩', 'yamamoto@example.com', 26, 2, 2),
+('中村直子', 'nakamura@example.com', 41, 2, 3),
+('小林大輔', 'kobayashi@example.com', 33, 1, 4),
+('加藤真由', 'kato@example.com', 30, 2, 5);
 
 INSERT INTO reports (person_id, content) VALUES
 (1, '本日は営業資料の作成と顧客対応を行いました。'),
@@ -87,10 +87,11 @@ WHERE person_id = 5;
 --Q5
 SELECT name, age
 FROM people
-WHERE gender = '男性'
+WHERE gender = 1
 ORDER BY age DESC;
 
 --Q6
 peopleテーブルの中から、
 department_idカラムが「1」の条件に一致するレコードを取得し、
 その中の name・email・age カラムの情報を created_at カラムの順番で並べて表示するSQL文です。
+またcreated_at カラムの順番は（ASC）の昇順です。
